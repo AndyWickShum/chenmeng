@@ -1,0 +1,15 @@
+#此文件为Apache服务器伪静态规则，放在程序运行根目录即可！不清楚怎么写的情况下请不要更改内容和文件名称
+
+#开启伪静态路由规则
+RewriteEngine on
+
+#文章伪静态路由
+RewriteRule ^article/(\d+).html article/index.php?id=$1  [L]
+RewriteRule ^article/index.html article/index.php  [L]
+
+#首页伪静态路由
+RewriteRule ^classList/(\d+).html(.*?) index.php?act=classList&cid=$1  [L]
+RewriteRule ^detail/(\d+).html(.*?) index.php?act=detail&tid=$1  [L]
+RewriteRule ^act/([\ww\-]+).html(.*?) /index.php?act=$1  [L]
+RewriteRule ^index.html(.*?) /index.php$1  [L]
+RewriteRule ^index.html /index.php  [L]
